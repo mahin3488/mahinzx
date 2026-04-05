@@ -1,0 +1,195 @@
+:root {
+  --bg: #111827;
+  --panel: #1f2937;
+  --panel-2: #374151;
+  --text: #f9fafb;
+  --accent: #3b82f6;
+  --accent-2: #ef4444;
+  --border: #4b5563;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at top, #1d4ed8 0%, #111827 55%);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 2.5vw, 3rem);
+}
+
+.panel {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  font-size: 0.95rem;
+  color: #d1d5db;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  outline: none;
+  resize: vertical;
+}
+
+textarea {
+  min-height: 120px;
+}
+
+button {
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button[type="submit"], .nav-btn {
+  background: var(--accent);
+  color: #fff;
+}
+
+.logout {
+  background: var(--accent-2);
+}
+
+.error {
+  color: #fca5a5;
+}
+
+.message {
+  margin: 0;
+  color: #a7f3d0;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 18px;
+}
+
+.sidebar {
+  display: grid;
+  gap: 12px;
+}
+
+.nav-btn {
+  text-align: left;
+}
+
+.nav-btn.active {
+  background: #2563eb;
+}
+
+.content {
+  display: grid;
+  gap: 18px;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.email-item, .history-item, .sms-item {
+  background: var(--panel-2);
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.email-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.email-item span {
+  word-break: break-all;
+}
+
+.copy-btn {
+  background: rgba(255,255,255,0.1);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.15);
+  min-width: 100px;
+}
+
+.feed {
+  display: grid;
+  gap: 12px;
+  min-height: 180px;
+}
+
+.sms-item {
+  line-height: 1.5;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.2);
+  color: #dbeafe;
+  font-size: 0.8rem;
+}
+
+.hint {
+  margin-top: 12px;
+  color: #9ca3af;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 900px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

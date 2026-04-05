@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Maintenance</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>Email Maintenance</h1>
+      <div id="user-welcome" class="hidden">Logged in as <strong>mahin@mahin.com</strong></div>
+    </header>
+
+    <main>
+      <section id="login-screen" class="panel">
+        <h2>Login</h2>
+        <form id="login-form">
+          <label>Email</label>
+          <input type="email" id="login-email" placeholder="mahin@mahin.com" required />
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="Enter password" required />
+          <button type="submit">Login</button>
+          <p id="login-error" class="error"></p>
+        </form>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <div class="dashboard-grid">
+          <nav class="sidebar">
+            <button class="nav-btn active" data-panel="add-email-panel">Add Email</button>
+            <button class="nav-btn" data-panel="email-list-panel">Email List</button>
+            <button class="nav-btn" data-panel="sms-panel">SMS</button>
+            <button class="nav-btn" data-panel="history-panel">Email Uses History</button>
+            <button id="logout-btn" class="logout">Logout</button>
+          </nav>
+
+          <div class="content">
+            <section id="add-email-panel" class="panel active-panel">
+              <h2>Add Email</h2>
+              <form id="add-email-form">
+                <label>New Email Address(es)</label>
+                <textarea id="new-email" placeholder="example@gmail.com\nsecond@example.com" required></textarea>
+                <button type="submit">Add Email(s)</button>
+                <p id="add-email-message" class="message"></p>
+              </form>
+              <div class="hint">
+                Enter one or more email addresses separated by commas or new lines. Gmail and other addresses are supported in real time.
+              </div>
+            </section>
+
+            <section id="email-list-panel" class="panel">
+              <h2>Email List</h2>
+              <div id="email-list" class="list"></div>
+              <p class="hint">Click the copy icon to copy the email address and record the last use time.</p>
+            </section>
+
+            <section id="sms-panel" class="panel hidden">
+              <h2>SMS & Gmail Activity</h2>
+              <div id="sms-feed" class="feed"></div>
+              <div class="hint">Real-time SMS and Gmail-style activity for your stored emails appear here.</div>
+            </section>
+
+            <section id="history-panel" class="panel hidden">
+              <h2>Email Uses History</h2>
+              <div id="history-list" class="list"></div>
+              <div class="hint">This shows when each email was last used and why.</div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
